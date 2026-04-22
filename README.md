@@ -8,13 +8,17 @@ Telegram-бот для OSINT-разведки, построенный на **б�
 
 ## Возможности
 
-| Команда                     | Что делает                                                                         | Нужен ключ?   |
-|-----------------------------|-------------------------------------------------------------------------------------|---------------|
-| `/username <nick>`          | Параллельно проверяет ~480 сайтов (список из Sherlock `data.json`)                  | нет           |
-| `/email <addr>`             | Синтаксис + MX-записи + disposable-check + Gravatar + HaveIBeenPwned*               | HIBP опц.     |
-| `/phone <+number>`          | Страна, регион, оператор, тип линии, часовые пояса (`phonenumbers`) + NumVerify*    | NumVerify опц.|
-| `/ip <addr>`                | Гео, ISP, ASN, reverse DNS, признаки прокси/хостинга (ip-api.com)                   | нет           |
-| `/domain <host>`            | A/MX/NS/TXT, WHOIS, subdomain-enum через crt.sh (certificate transparency)          | нет           |
+| Команда                     | Что делает                                                                                                   | Нужен ключ?    |
+|-----------------------------|---------------------------------------------------------------------------------------------------------------|----------------|
+| `/username <nick>`          | Параллельно проверяет ~480 сайтов (список из Sherlock `data.json`) с live-прогрессом                          | нет            |
+| `/uvariants <nick>`         | То же + типичные вариации (nick1, _nick, the_nick, leet-замены)                                               | нет            |
+| `/email <addr>`             | Синтаксис, MX, disposable, Gravatar, SPF/DMARC/DKIM, WHOIS домена, HIBP                                       | HIBP опц.      |
+| `/phone <+number>`          | Страна, регион, оператор, тип линии, часовые пояса (`phonenumbers`) + NumVerify                               | NumVerify опц. |
+| `/ip <addr>`                | Гео, ISP, ASN, reverse DNS, **Shodan InternetDB** (порты + CVE), **Tor exit node**, AbuseIPDB                 | AbuseIPDB опц. |
+| `/domain <host>`            | DNS (A/MX/NS/TXT), WHOIS, поддомены (crt.sh), **SSL/TLS сертификат**, security headers, технологии, Wayback   | нет            |
+| `/bitcoin <addr>`           | Баланс, счётчик транзакций, последние хэши через blockstream.info                                             | нет            |
+| `/tg <username>`            | Публичный Telegram-профиль: заголовок, описание, тип (user/channel/bot), счётчик подписчиков                 | нет            |
+| `/image`                    | Принимает фото и выдаёт ссылки на Google Lens / Yandex / TinEye / Bing reverse search                         | нет            |
 
 `*` — опционально. Без ключа команда всё равно работает, просто эта часть пропускается.
 
@@ -22,10 +26,14 @@ Telegram-бот для OSINT-разведки, построенный на **б�
 
 - [Sherlock Project `data.json`](https://github.com/sherlock-project/sherlock) — MIT
 - [ip-api.com](https://ip-api.com/) — бесплатный тир, без ключа
+- [Shodan InternetDB](https://internetdb.shodan.io/) — бесплатно, без ключа (порты + CVE по IP)
+- [Tor exit list](https://check.torproject.org/torbulkexitlist) — публичный
 - [crt.sh](https://crt.sh/) — публичный certificate transparency
+- [Web Archive Wayback CDX](https://archive.org/help/wayback_api.php) — публичный
+- [blockstream.info API](https://github.com/Blockstream/esplora/blob/master/API.md) — бесплатно, без ключа
 - [Gravatar](https://gravatar.com/) — бесплатно
 - [phonenumbers](https://github.com/daviddrysdale/python-phonenumbers) — офлайн-база Google libphonenumber
-- Опционально: [NumVerify](https://numverify.com/) (free 100/мес), [HaveIBeenPwned](https://haveibeenpwned.com/API/v3)
+- Опционально: [NumVerify](https://numverify.com/), [HaveIBeenPwned](https://haveibeenpwned.com/API/v3), [AbuseIPDB](https://www.abuseipdb.com/)
 
 ## Быстрый старт
 
