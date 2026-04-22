@@ -18,6 +18,7 @@ class Settings(BaseSettings):
 
     numverify_api_key: str = Field("", alias="NUMVERIFY_API_KEY")
     hibp_api_key: str = Field("", alias="HIBP_API_KEY")
+    abuseipdb_api_key: str = Field("", alias="ABUSEIPDB_API_KEY")
 
     @property
     def allowed_ids(self) -> set[int]:

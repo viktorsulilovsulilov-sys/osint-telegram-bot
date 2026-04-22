@@ -16,10 +16,14 @@ COMMANDS = [
     BotCommand(command="start", description="Приветствие и справка"),
     BotCommand(command="help", description="Справка по командам"),
     BotCommand(command="username", description="Поиск username по сайтам"),
+    BotCommand(command="uvariants", description="Поиск username + вариации"),
     BotCommand(command="email", description="OSINT по email"),
     BotCommand(command="phone", description="OSINT по номеру телефона"),
     BotCommand(command="ip", description="OSINT по IP"),
     BotCommand(command="domain", description="OSINT по домену"),
+    BotCommand(command="bitcoin", description="OSINT по BTC адресу"),
+    BotCommand(command="tg", description="Telegram профиль по username"),
+    BotCommand(command="image", description="Reverse image search по фото"),
     BotCommand(command="about", description="О боте"),
 ]
 
